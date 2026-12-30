@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="T3-Drive 是一个自托管的个人工具，使用 rclone 将选定的 Google Drive 文件夹挂载到工作环境。">
+<title>T3-Drive · 个人云盘挂载工具</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6fa;color:#102944;font:16px/1.8 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{width:min(1060px,90%);margin:auto}
+a{color:#1557ba;text-underline-offset:5px}a:hover{color:#004398}
+header,footer,.brand{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding:27px 0}
+.brand{font-size:21px;letter-spacing:-.6px;font-weight:750}
+.mark{width:30px;height:30px;background:#1c63ce;border-radius:9px;display:grid;place-items:center}
+.mark:before{content:"";width:14px;height:10px;border:2px solid white;border-radius:3px;box-shadow:0 -4px #8be0ed;transform:translateY(2px)}
+header a{font-size:14px}
+.hero{display:grid;grid-template-columns:1.2fr 1fr;align-items:center;background:#102d54;color:white;border-radius:24px;overflow:hidden}
+.copy{padding:clamp(26px,5vw,64px) 0 clamp(26px,5vw,64px) clamp(26px,5vw,64px)}
+.label{display:flex;align-items:center;gap:10px;color:#a4e5e2;letter-spacing:2px;font-size:13px}
+.label:before{content:"";width:20px;height:2px;background:currentColor}
+h1{font-size:clamp(28px,4vw,47px);line-height:1.33;letter-spacing:-1.2px;margin:.55em 0 .45em}
+.hero p{color:#dfebfc;max-width:440px;margin:0}
+.illustration{width:100%;display:block}
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:7%;padding:40px clamp(6px,3vw,40px)}
+h2{font-size:20px;line-height:1.5;margin:0 0 10px}
+p{margin:0 0 .85em;color:#435971}
+footer{padding:20px 0 30px;border-top:1px solid #d5deea;color:#4c637c;font-size:14px;flex-wrap:wrap}
+@media(max-width:740px){.hero,.notes{grid-template-columns:1fr}.copy{padding:28px 24px 0}.illustration{max-width:315px;justify-self:center}.notes{gap:16px;padding:28px 4px}.brand{font-size:18px}header{padding:20px 0}footer{gap:8px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="brand"><span class="mark" aria-hidden="true"></span>T3-Drive</div><a href="privacy.html">隐私权政策</a></header>
+<main>
+<section class="hero">
+<div class="copy">
+<div class="label">个人自托管工具</div>
+<h1>在工作目录里<br>打开云端文件夹</h1>
+<p>T3-Drive 使用 rclone 将选定的 Google Drive 文件夹挂载到自己的设备。你可以直接打开已有资料，把编辑结果保存回云端，也可以让自己选用的编程智能体处理文件。</p>
+</div>
+<svg class="illustration" viewBox="0 0 460 352" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<pattern id="dots" width="19" height="19" patternUnits="userSpaceOnUse"><circle cx="9" cy="9" r="1" fill="#7491b8" opacity=".45"/></pattern>
+<linearGradient id="folder" x2="1" y2="1"><stop stop-color="#57adff"/><stop offset="1" stop-color="#1a61d4"/></linearGradient>
+<linearGradient id="paper" x2=".1" y2="1"><stop stop-color="#fcffff"/><stop offset="1" stop-color="#b2d8ff"/></linearGradient>
+</defs>
+<rect x="18" y="21" width="422" height="310" fill="url(#dots)"/>
+<g transform="rotate(-6 230 175)">
+<path d="M112 247V106q0-14 14-14h64l23 26h106q16 0 16 16v113Z" fill="#9bd8ff"/>
+<rect x="136" y="121" width="166" height="119" rx="8" fill="#38b7b2" transform="rotate(-8 136 121)"/>
+<rect x="166" y="77" width="127" height="150" rx="9" fill="url(#paper)" transform="rotate(14 166 77)"/>
+<path d="M181 111l67 17m-71-2 46 12" stroke="#76addd" stroke-width="6" stroke-linecap="round"/>
+<path d="M112 166q0-14 14-14h200q15 0 12 15l-15 83q-2 13-16 13H127q-15 0-15-15Z" fill="url(#folder)"/>
+<path d="M137 176h55" stroke="#d5efff" stroke-width="6" stroke-linecap="round"/>
+</g>
+<circle cx="312" cy="246" r="46" fill="#102d54"/>
+<circle cx="312" cy="246" r="40" fill="#8ce4db"/>
+<path d="M292 238h37l-9-10m12 26h-37l9 10" stroke="#0b3b56" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M354 82v24m-12-12h24M79 223v14m-7-7h14" stroke="#9be7ea" stroke-width="3" stroke-linecap="round"/>
+</svg>
+</section>
+<div class="notes">
+<section><h2>授权前请留意</h2>
+<p>为了读写已有文件，工具请求完整的 Google Drive 权限，包括查看、新建、修改和删除文件。选定文件夹只决定挂载目录，授权范围仍覆盖该账号可访问的云盘文件。</p>
+<a href="privacy.html">了解数据使用与撤销授权</a>
+</section>
+<section><h2>使用与保存</h2>
+<p>工具仅供维护者个人使用。登录和挂载在自己的设备上发起，本网站仅提供说明。文件改动会写回 Google Drive，删除操作也会影响云端原件。重要文件请另行备份。</p>
+</section>
+</div>
+</main>
+<footer><span>T3-Drive · 个人应用</span><a href="https://github.com/zjy5512-cmd/t3-drive/issues">联系维护者</a></footer>
+</div>
+</body>
+</html>
