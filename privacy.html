@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="了解 T3-Drive 如何使用 Google Drive 数据、保存授权及处理删除请求。">
+<title>隐私权政策 · T3-Drive</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6fa;color:#233e5b;font:16px/1.85 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{width:min(780px,92%);margin:auto}
+a{color:#1557ba;text-underline-offset:4px}a:hover{color:#004398}
+header,footer,.brand{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header,footer{padding:24px 0;font-size:14px;flex-wrap:wrap}
+.brand{color:#102944;font-size:20px;letter-spacing:-.6px;font-weight:750;text-decoration:none}
+.mark{width:30px;height:30px;background:#1c63ce;border-radius:9px;display:grid;place-items:center}
+.mark:before{content:"";width:14px;height:10px;border:2px solid white;border-radius:3px;box-shadow:0 -4px #8be0ed;transform:translateY(2px)}
+main{border:1px solid #dce3ed;border-radius:22px;background:white;padding:clamp(20px,5vw,56px)}
+h1,h2{line-height:1.5;color:#102944}
+h1{font-size:clamp(26px,5vw,36px);letter-spacing:-1px;margin:0 0 .35em}
+h2{font-size:19px;margin:1.55em 0 .4em;display:flex;align-items:baseline;gap:10px}
+h2:before{content:"";flex:0 0 9px;height:9px;border-radius:3px;background:#1c63ce}
+p{margin:.45em 0 .9em}ul{padding-left:1.35em;margin:.2em 0}li+li{margin-top:.45em}
+.intro{padding:16px 20px;background:#edf5ff;border-radius:12px;color:#173d67}
+.meta{font-size:14px;color:#506880;margin:0 0 20px}
+code{font-size:.9em;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><a class="brand" href="./"><span class="mark" aria-hidden="true"></span>T3-Drive</a><a href="./">返回首页</a></header>
+<main>
+<h1>隐私权政策</h1>
+<p class="meta">T3-Drive · 更新于 2026 年 12 月 30 日</p>
+<p class="intro">T3-Drive 供维护者个人使用。工具在使用者控制的环境中运行，通过 rclone 连接 Google Drive。这个公开网站只提供说明，无需登录，无法在页面上浏览云盘文件。</p>
+<h2>访问哪些数据</h2>
+<p>为打开、修改和保存已有资料，工具请求 <code>https://www.googleapis.com/auth/drive</code> 权限。此权限可用于查看、新建、修改和删除授权账号可访问的云盘文件。挂载时选择的文件夹限定了工作目录，Google 颁发的授权本身仍覆盖整个云盘。</p>
+<h2>数据用途与共享</h2>
+<ul>
+<li>工具读取文件名、标识符、目录结构、时间、大小和权限等信息，以列出目录、检测变更和检查读写权限。打开和保存文件时，工具在使用者的环境与 Google Drive 之间传输相应内容。</li>
+<li>使用者主动调用编程智能体处理文件时，相关文件、提示和结果可能发送给所选智能体及其模型服务商。处理前请核对文件权限及对应服务的数据保留与使用条款。</li>
+<li>T3-Drive 不出售用户数据，不将数据用于广告或训练通用人工智能模型。通过 Google API 获取的信息，其使用和转移遵循 <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API 服务用户数据政策</a>，包括有限使用（Limited Use）要求。</li>
+</ul>
+<h2>存储、保护与保留期限</h2>
+<p>工具通过 HTTPS 访问 Google API，并在使用者控制的设备上保存 OAuth 令牌，以便自动续期。凭据文件由系统账户权限保护，在删除前可能持续保留。同一账户下的程序可能读取凭据，请仅允许可信程序使用该账户。</p>
+<p>本地缓存用于加速目录访问和完成上传，按缓存配置清理。未上传的改动可能保留更久。运行日志可能包含文件名或路径，保留时间取决于本机日志设置。云端文件遵循 Google Drive 的保留和删除设置。</p>
+<h2>撤销授权与删除数据</h2>
+<p>先确认写入已完成，再停止挂载服务。在 <a href="https://myaccount.google.com/connections">Google 账号的关联应用</a> 中找到 T3-Drive 并移除访问权限。撤销后，请另行删除设备上不再需要的凭据、缓存、日志和备份。</p>
+<p>撤销授权不会清除云端原件，也不会自动删除已发送给其他服务的内容。需要删除这些数据时，请分别使用 Google Drive 或相应服务的数据管理功能。</p>
+<h2>网站与联系方式</h2>
+<p>本站不嵌入广告或统计脚本。托管方 <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">GitHub Pages</a> 会出于安全目的记录访问者的 IP 地址。</p>
+<p>如需咨询或提出删除请求，请通过 <a href="https://github.com/zjy5512-cmd/t3-drive/issues">GitHub Issues 联系维护者</a>。留言公开可见，请勿提交个人资料、文件内容、密钥或令牌。</p>
+</main>
+<footer><span>T3-Drive · 个人应用</span><a href="./">返回首页</a></footer>
+</div>
+</body>
+</html>
